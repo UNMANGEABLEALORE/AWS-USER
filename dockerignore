@@ -1,0 +1,19 @@
+# Control de versiones
+.git
+.gitignore
+
+# Entornos de Node (si se agrega un build step)
+node_modules
+npm-debug.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode
+.idea
+*.swp
+
+# No copiar este archivo al contexto de build
+.dockerignore

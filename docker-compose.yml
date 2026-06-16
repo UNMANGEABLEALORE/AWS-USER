@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hello-world-app:1.0
+    container_name: hello_world_web
+    ports:
+      - "8080:80"        # Accede en http://localhost:8080
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+# ── Uso ────────────────────────────────────────────────────────────────────
+#  Construir y levantar:   docker compose up --build -d
+#  Ver logs:               docker compose logs -f
+#  Detener:                docker compose down

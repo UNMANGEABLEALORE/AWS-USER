@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0B0B14;
+      --surface:   #13131F;
+      --border:    #1E1E30;
+      --cyan:      #00F5D4;
+      --cyan-dim:  rgba(0,245,212,0.12);
+      --white:     #F0F0F0;
+      --muted:     #7B7B9A;
+      --font-disp: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── Canvas partículas ── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* ── Header / nombres ── */
+    header {
+      padding: 2.5rem 3rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .name-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .name-card .label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .name-card .name {
+      font-family: var(--font-disp);
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .name-card .name span {
+      color: var(--cyan);
+    }
+
+    .name-card.right {
+      text-align: right;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .hello-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hello-text {
+      font-family: var(--font-disp);
+      font-size: clamp(4rem, 14vw, 10rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -0.03em;
+    }
+
+    /* cursor parpadeante */
+    .hello-text::after {
+      content: '|';
+      color: var(--cyan);
+      animation: blink 0.85s step-end infinite;
+      margin-left: 4px;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .world-text {
+      font-family: var(--font-disp);
+      font-size: clamp(4rem, 14vw, 10rem);
+      font-weight: 300;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cyan) 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease 1.4s, transform 0.7s ease 1.4s;
+    }
+
+    .world-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .divider-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    .sub {
+      font-size: 0.875rem;
+      color: var(--muted);
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    /* ── Pill tech stack ── */
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 0 3rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 0;
+    }
+
+    footer .collab {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    footer .collab strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      header { flex-direction: column; gap: 1.25rem; }
+      .name-card.right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="page">
+
+  <!-- Nombres arriba -->
+  <header>
+    <div class="name-card">
+      <span class="label">Desarrollador</span>
+      <div class="name">José <span>Ángel</span> Molina</div>
+    </div>
+
+    <div class="name-card right">
+      <span class="label">Desarrollador</span>
+      <div class="name">Jhoan <span>Esteban</span> Ramírez</div>
+    </div>
+  </header>
+
+  <!-- Hero central -->
+  <main class="hero">
+    <span class="eyebrow">Proyecto · 2025</span>
+
+    <div class="hello-wrap">
+      <div class="hello-text" id="helloText"></div>
+      <div class="world-text" id="worldText">World</div>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <p class="sub">Una colaboración entre dos desarrolladores listos para construir el siguiente gran proyecto.</p>
+
+    <div class="stack">
+      <span class="pill">HTML</span>
+      <span class="pill">CSS</span>
+      <span class="pill">JavaScript</span>
+      <span class="pill">Docker</span>
+      <span class="pill">Nginx</span>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="collab">
+      <span class="dot"></span>&nbsp;
+      En línea · <strong>JAM</strong> &amp; <strong>JER</strong>
+    </div>
+    <div class="collab">Contenedorizado con <strong>Docker</strong></div>
+  </footer>
+
+</div>
+
+<script>
+  /* ── Partículas ── */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, dots = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function spawnDots(n) {
+    dots = Array.from({ length: n }, () => ({
+      x:  Math.random() * W,
+      y:  Math.random() * H,
+      r:  Math.random() * 1.4 + 0.4,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      a:  Math.random()
+    }));
+  }
+
+  function drawDots() {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      d.a += 0.008;
+      if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+      if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+      const alpha = 0.15 + 0.15 * Math.sin(d.a);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,245,212,${alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(drawDots);
+  }
+
+  window.addEventListener('resize', () => { resize(); spawnDots(90); });
+  resize(); spawnDots(90); drawDots();
+
+  /* ── Efecto de tipeo "Hello" ── */
+  const helloEl = document.getElementById('helloText');
+  const worldEl = document.getElementById('worldText');
+  const text = 'Hello';
+  let i = 0;
+
+  function typeHello() {
+    if (i <= text.length) {
+      helloEl.textContent = text.slice(0, i);
+      i++;
+      setTimeout(typeHello, 120);
+    } else {
+      // quitar cursor inline y mostrarlo via ::after en CSS
+      setTimeout(() => {
+        worldEl.classList.add('visible');
+      }, 300);
+    }
+  }
+
+  setTimeout(typeHello, 500);
+</script>
+</body>
+</html>
